@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pet_feio.exe — Desenho seu pet feio por R$10</title>
+
+    <!-- Fonte Pixel com suporte completo a acentos em português -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Estilos separados por responsabilidade -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="page">
+
+    <!-- Pets feios flutuando no fundo -->
+    <div class="page__floating-pets" aria-hidden="true">
+        <img src="./assets/img/pet-1.png.png" alt="" class="floating-pet floating-pet--1" />
+        <img src="./assets/img/pet-2.png.png" alt="" class="floating-pet floating-pet--2" />
+        <img src="./assets/img/pet-3.png.png" alt="" class="floating-pet floating-pet--3" />
+        <img src="./assets/img/pet-4.png.png" alt="" class="floating-pet floating-pet--4" />
+        <img src="./assets/img/pet-5.png.png" alt="" class="floating-pet floating-pet--5" />
+        <img src="./assets/img/pet-6.png.png" alt="" class="floating-pet floating-pet--6" />
+    </div>
+
+    <main class="page__container">
+        <!-- Janela Principal do Chat -->
+        <section class="chat-window" aria-label="Chat do serviço Desenho seu pet feio por R$10">
+            <!-- Barra de título estilo OS retrô -->
+            <header class="chat-window__titlebar">
+                <div class="chat-window__title-group">
+                    <span class="chat-window__icon" aria-hidden="true">✧♡</span>
+                    <h1 class="chat-window__title">pet_feio.exe</h1>
+                </div>
+
+                <div class="chat-window__controls" aria-hidden="true">
+                    <button type="button" class="window-btn window-btn--min" tabindex="-1">_</button>
+                    <button type="button" class="window-btn window-btn--max" tabindex="-1">□</button>
+                    <button type="button" class="window-btn window-btn--close" tabindex="-1">×</button>
+                </div>
+            </header>
+
+            <!-- Barra de status do contato -->
+            <div class="chat-window__status">
+                <span class="chat-window__status-icons" aria-hidden="true">☺ ♡ ☆</span>
+                <p class="chat-window__contact">
+                    Contato: <strong>@chae.jiin</strong>
+                    <span class="chat-window__dot" aria-hidden="true"></span>
+                    <span class="chat-window__online">Online</span>
+                </p>
+            </div>
+
+            <!-- Área de mensagens da conversa -->
+            <div class="chat-window__messages" id="chatMessages" role="log" aria-live="polite">
+                <!-- As mensagens são renderizadas dinamicamente pelo script.js -->
+            </div>
+
+            <!-- Respostas rápidas interativas -->
+            <div class="quick-replies" id="quickReplies" aria-label="Opções rápidas de conversa">
+                <!-- Botões gerados pelo script.js -->
+            </div>
+
+            <!-- Barra inferior de digitação -->
+            <form class="composer" id="chatForm">
+                <input type="text" class="composer__input" id="chatInput" placeholder="digite uma mensagem..."
+                    autocomplete="off" aria-label="Digite sua mensagem" />
+                <div class="composer__icons" aria-hidden="true">
+                    <span>♡</span>
+                    <span>✦</span>
+                </div>
+                <button type="submit" class="composer__submit">Enviar</button>
+            </form>
+        </section>
+
+        <!-- Observação obrigatória sobre o processo criativo -->
+        <footer class="disclaimer">
+            <p class="disclaimer__text">
+                <strong>✦ Observação sobre o processo:</strong>
+                todas as ilustrações são criações <strong>100% autorais</strong>,
+                desenvolvidas e desenhadas manualmente por mim no
+                <strong>Sketchbook</strong>, incluindo traços, construção da base
+                e coloração. O <strong>Gemini</strong> pode ser utilizado como
+                ferramenta auxiliar em etapas pontuais, como na renderização final
+                ou no desenvolvimento de texturas específicas mais complexas,
+                mas seu uso não é necessário em todas as ilustrações.
+            </p>
+        </footer>
+    </main>
+
+    <!-- Botão flutuante de atenção (canto inferior esquerdo) -->
+  <button
+    type="button"
+    class="warning-trigger"
+    id="warningTrigger"
+    aria-label="Abrir aviso importante antes de encomendar"
+    aria-haspopup="dialog"
+    aria-controls="noticeModal"
+    title="Antes de encomendar, leia isso!"
+  >
+    <span class="warning-trigger__icon" aria-hidden="true">⚠️</span>
+    <span class="warning-trigger__label">Aviso</span>
+  </button>
+
+  <!-- Pop-up / Modal de aviso -->
+  <div
+    class="notice-modal"
+    id="noticeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="noticeModalTitle"
+    hidden
+  >
+    <div class="notice-modal__backdrop" data-close-modal></div>
+
+    <div class="notice-modal__window">
+      <header class="notice-modal__titlebar">
+        <div class="notice-modal__title-group">
+          <span aria-hidden="true">⚠️</span>
+          <h2 class="notice-modal__title" id="noticeModalTitle">aviso.exe</h2>
+        </div>
+
+        <button
+          type="button"
+          class="window-btn window-btn--close"
+          id="noticeModalClose"
+          aria-label="Fechar aviso"
+        >
+          ×
+        </button>
+      </header>
+
+      <div class="notice-modal__body">
+        <h3 class="notice-modal__heading">
+          ⚠️ Antes de encomendar, saiba disso!
+        </h3>
+
+        <p class="notice-modal__subtitle">
+          🐱 Seu pet vai ficar bonito? Talvez. Digno? Nunca!
+        </p>
+
+        <p class="notice-modal__text">
+          A proposta do <strong>pet_feio.exe</strong> é justamente transformar
+          seu bichinho em uma ilustração esquisita, engraçada e cheia de
+          personalidade. O resultado pode até ficar fofo, mas não espere um
+          retrato realista ou uma obra de arte convencional. Aqui a falta de
+          dignidade faz parte do charme!
+        </p>
+
+        <p class="notice-modal__subtitle">🐱 E sobre reembolsos?</p>
+
+        <p class="notice-modal__text">
+          Por se tratar de uma encomenda artística personalizada, não realizo
+          reembolsos após o início da produção ou entrega da arte. Por isso,
+          antes de confirmar seu pedido, tenha certeza de que está de acordo com
+          a proposta e o estilo das ilustrações.
+        </p>
+
+        <p class="notice-modal__footer-note">
+          Ao encomendar, você declara estar ciente dessas condições. 💖
+        </p>
+
+        <button
+          type="button"
+          class="notice-modal__confirm"
+          data-close-modal
+        >
+          Entendi, quero sem dignidade mesmo! 🐾
+        </button>
+      </div>
+    </div>
+  </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

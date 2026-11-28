@@ -1,0 +1,29 @@
+:root {
+  /* Paleta pastel inspirada no chat.exe */
+  --color-bg-pink: #f9d8eb;
+  --color-bg-lavender: #dcd6ff;
+  --color-bg-blue: #cde5ff;
+
+  --color-window-frame: #ffd5e5;
+  --color-window-light: #fff3f8;
+  --color-window-shadow: #e6a8c3;
+
+  --color-bubble-artist: #f7a6c4;
+  --color-bubble-artist-text: #ffffff;
+  --color-bubble-client: #fffafd;
+  --color-bubble-client-text: #c9688b;
+
+  --color-border: #4a2335;
+  --color-text-dark: #4a2335;
+  --color-text-accent: #b85278;
+  --color-online: #57c785;
+
+  /* Tipografia */
+  --font-pixel: "Pixelify Sans", monospace;
+
+  /* Medidas e bordas pixeladas */
+  --border-pixel: 3px solid var(--color-border);
+  --shadow-pixel: 4px 4px 0 var(--color-border);
+  --shadow-pixel-sm: 2px 2px 0 var(--color-border);
+  --radius-none: 0px;
+}
